@@ -717,6 +717,132 @@ body.modal-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .mascot-track{animation:none}
 }
+
+/* ===== RATE UNIT IN POPUP (both versions) + DESKTOP PREMIUM v3 =====
+   Unit label sits inside the price badge: "₹1000/- | PER KG".
+   Everything else below is ≥900px only — mobile design stays locked. */
+.pop-unit{display:inline-block;margin-left:10px;padding-left:10px;
+  border-left:1px solid rgba(255,233,189,.45);
+  font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:#f0c46a;vertical-align:2px;white-space:nowrap}
+.pop-price.seasonal .pop-unit{display:none}
+
+@media (min-width:900px){
+  ::selection{background:rgba(217,164,65,.35);color:#4d060e}
+
+  /* ---- header / hero depth ---- */
+  .topbar-band{box-shadow:0 14px 34px rgba(109,13,24,.09)}
+  .head-call{background:linear-gradient(180deg,#7d0a10,#680200);
+    box-shadow:0 12px 26px rgba(104,2,0,.30),inset 0 1px 0 rgba(255,233,189,.35);
+    transition:transform .25s ease,box-shadow .25s ease}
+  .head-call:hover{transform:translateY(-2px);
+    box-shadow:0 16px 32px rgba(104,2,0,.36),inset 0 1px 0 rgba(255,233,189,.35)}
+  .hero{border:1px solid rgba(240,196,106,.28);
+    box-shadow:0 42px 84px rgba(104,2,0,.34),0 8px 22px rgba(104,2,0,.18),
+      inset 0 1px 0 rgba(255,233,189,.14)}
+  .hero h1{text-shadow:0 3px 24px rgba(0,0,0,.28)}
+  .hero .sub{color:#f3e2c6}
+  .btn-gold{background:linear-gradient(180deg,#f6d488,#d9a441 58%,#c9932f);
+    box-shadow:0 14px 30px rgba(217,164,65,.40),inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn-gold:hover{box-shadow:0 18px 36px rgba(217,164,65,.48),inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn-ghost{transition:transform .25s ease,background .25s ease,border-color .25s ease}
+  .btn-ghost:hover{background:rgba(240,196,106,.14);border-color:rgba(240,196,106,.95)}
+  .hero-badge{box-shadow:0 14px 30px rgba(217,164,65,.42),inset 0 1px 0 rgba(255,255,255,.5)}
+
+  /* ---- toolbar / search / chips ---- */
+  .toolbar{background:rgba(253,246,233,.94);backdrop-filter:blur(12px) saturate(1.1);
+    box-shadow:0 14px 30px rgba(109,13,24,.07)}
+  .search{border-color:#e8d3ac;
+    box-shadow:0 12px 30px rgba(109,13,24,.09),inset 0 1px 0 #fff}
+  .search:focus-within{border-color:var(--gold);
+    box-shadow:0 16px 36px rgba(109,13,24,.13),0 0 0 4px rgba(217,164,65,.18)}
+  .chip{box-shadow:0 3px 10px rgba(109,13,24,.05)}
+  .chip:hover{box-shadow:0 8px 18px rgba(109,13,24,.10)}
+  .chip.on{background:linear-gradient(180deg,#7d0a10,#680200);
+    box-shadow:0 10px 22px rgba(104,2,0,.30),inset 0 1px 0 rgba(255,233,189,.30)}
+
+  /* ---- listing rhythm + cards ---- */
+  .list-head{padding:68px 0 10px}
+  .list-head h2{letter-spacing:.006em}
+  .cat-sec{margin-top:78px}
+  .cat-band{border:1px solid rgba(240,196,106,.30);
+    box-shadow:0 20px 40px rgba(104,2,0,.26),inset 0 1px 0 rgba(255,233,189,.16)}
+  .cat-count{background:rgba(240,196,106,.18);backdrop-filter:blur(3px)}
+  .card{border:1px solid rgba(232,211,172,.75);
+    box-shadow:0 18px 40px rgba(109,13,24,.11),0 3px 10px rgba(109,13,24,.05)}
+  .card .ph img{transition:transform .7s cubic-bezier(.22,.8,.3,1)}
+  .card h3{letter-spacing:.008em}
+  .card .price{letter-spacing:.015em}
+  .card .view-link{transition:color .2s ease}
+  @media (hover:hover){
+    .card:hover{transform:translateY(-8px);
+      box-shadow:0 32px 58px rgba(109,13,24,.18),0 6px 16px rgba(109,13,24,.07)}
+    .card:hover .ph img{transform:scale(1.07)}
+    .card:hover .view-link{color:var(--logo-maroon)}
+  }
+
+  /* ---- footer ---- */
+  .contact{box-shadow:0 -18px 44px rgba(104,2,0,.20)}
+  .phone-card{transition:transform .25s ease,background .25s ease,border-color .25s ease}
+  .phone-card:hover{border-color:rgba(240,196,106,.65)}
+  .foot-wa{background:linear-gradient(180deg,#f6d488,#d9a441 58%,#c9932f);
+    box-shadow:0 14px 30px rgba(217,164,65,.40),inset 0 1px 0 rgba(255,255,255,.55);
+    transition:transform .25s ease,box-shadow .25s ease}
+  .foot-wa:hover{box-shadow:0 18px 36px rgba(217,164,65,.48),inset 0 1px 0 rgba(255,255,255,.55)}
+
+  /* ---- card popup: balanced two-column, equal professional buttons ---- */
+  .pop-back{background:rgba(36,2,4,.68);backdrop-filter:blur(6px) saturate(1.08)}
+  .pop{width:min(880px,92vw);border-radius:26px;
+    background:linear-gradient(180deg,#fffdf7 0%,var(--paper) 100%);
+    border:1px solid rgba(217,164,65,.45);
+    box-shadow:0 44px 96px rgba(36,2,4,.48),0 10px 28px rgba(36,2,4,.28),
+      inset 0 1px 0 #fff}
+  .pop-in{grid-template-columns:1.02fr .98fr;min-height:min(560px,90dvh)}
+  .pop-media{min-height:100%}
+  .pop-media::before{content:"";position:absolute;inset:14px;z-index:2;pointer-events:none;
+    border:1px solid rgba(255,233,189,.55);border-radius:16px}
+  .pop-media::after{height:96px;
+    background:linear-gradient(180deg,transparent,rgba(56,26,14,.38))}
+  .pop-body{display:flex;flex-direction:column;padding:38px 40px 34px}
+  .pop-body .cat-tag{font-size:.7rem;letter-spacing:.24em}
+  .pop-body h2{margin-top:8px;font-size:2.38rem;line-height:1.1;letter-spacing:.006em}
+  .pop-price-row{gap:14px;margin-top:20px}
+  .pop-price{font-size:1.38rem;padding:13px 22px;border-radius:14px;
+    background:linear-gradient(180deg,#7d0a10,#680200);
+    box-shadow:0 14px 28px rgba(104,2,0,.30),inset 0 1px 0 rgba(255,233,189,.35)}
+  .pop-price.seasonal{background:#fff;box-shadow:0 10px 22px rgba(168,106,0,.14)}
+  .pop-unit{font-size:.74rem}
+  .pop-rate-note{font-size:.86rem;line-height:1.55}
+  .pop-desc{margin-top:18px;font-size:1.02rem;line-height:1.78}
+  .pop-meta{margin-top:22px}
+  .pop-meta div{padding:12px 0;font-size:.95rem}
+  /* equal-width action pair, clear of edges and text, aligned baseline */
+  .pop-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;
+    margin-top:auto;padding-top:28px}
+  .pop-call,.pop-wa{flex:none;width:100%;min-height:58px;padding:15px 18px;
+    font-size:1.02rem;letter-spacing:.01em;white-space:nowrap;
+    transition:transform .25s ease,box-shadow .25s ease}
+  .pop-call{background:linear-gradient(180deg,#7d0a10,#680200);
+    box-shadow:0 14px 28px rgba(104,2,0,.32),inset 0 1px 0 rgba(255,233,189,.35)}
+  .pop-wa{background:linear-gradient(180deg,#f6d488,#d9a441 58%,#c9932f);
+    box-shadow:0 14px 28px rgba(217,164,65,.40),inset 0 1px 0 rgba(255,255,255,.55)}
+  .pop-call:hover{transform:translateY(-2px);
+    box-shadow:0 18px 34px rgba(104,2,0,.38),inset 0 1px 0 rgba(255,233,189,.35)}
+  .pop-wa:hover{transform:translateY(-2px);
+    box-shadow:0 18px 34px rgba(217,164,65,.48),inset 0 1px 0 rgba(255,255,255,.55)}
+  .pop-call:active,.pop-wa:active{transform:translateY(0) scale(.98)}
+  .pop-close{top:16px;right:16px;width:46px;height:46px;backdrop-filter:blur(4px);
+    transition:transform .25s ease,background .25s ease}
+  .pop-close:hover{background:rgba(104,2,0,.96);transform:rotate(90deg)}
+  .pop-nav{width:46px;height:46px;bottom:18px;backdrop-filter:blur(4px);
+    transition:transform .25s ease,background .25s ease,color .25s ease}
+  .pop-prev{left:18px}.pop-next{left:74px}
+  .pop-nav:hover{background:var(--logo-maroon);color:#ffe9bd;transform:translateY(-2px)}
+}
+@media (min-width:900px) and (prefers-reduced-motion:reduce){
+  .pop-call,.pop-wa,.pop-close,.pop-nav,.head-call,.foot-wa{transition:none}
+  .pop-call:hover,.pop-wa:hover,.pop-close:hover,.pop-nav:hover{transform:none}
+}
 </style>
 <script src="data1.js"></script><script src="data2.js"></script><script src="data3.js"></script><script src="data4.js"></script><script src="data5.js"></script></head>
 <body>
@@ -846,7 +972,7 @@ body.modal-open{overflow:hidden}
 
 <script>
 /* All sweet photos embedded at full resolution (760x570, high-quality WebP) so this single file works on any static host with no assets folder. */
-var IMG={p001:window.__D[7],p002:window.__D[8],p003:window.__D[9],p004:window.__D[10],p005:window.__D[11],p006:window.__D[12],p007:window.__D[13],p008:window.__D[14],p009:window.__D[15],p010:window.__D[16],p011:window.__D[17],p012:window.__D[18],p013:window.__D[19],p014:window.__D[20],p015:window.__D[21],p016:window.__D[22],p017:window.__D[23],p018:window.__D[24],p019:window.__D[25],p020:window.__D[26],p021:window.__D[27],p022:window.__D[28],p023:window.__D[29],p024:window.__D[30],p025:window.__D[31],p026:window.__D[32],p027:window.__D[33],p028:window.__D[34],p029:window.__D[35],p030:window.__D[36],p031:window.__D[37],p032:window.__D[38],p033:window.__D[39],p034:window.__D[40],p035:window.__D[41],p036:window.__D[42],p037:window.__D[43],p038:window.__D[44],p039:window.__D[45],p040:window.__D[46],p041:window.__D[47],p042:window.__D[48],p043:window.__D[49],p044:window.__D[50],p045:window.__D[51],p046:window.__D[52],p047:window.__D[53],p048:window.__D[54],p049:window.__D[55],p050:window.__D[56],p051:window.__D[57],p052:window.__D[58],p053:window.__D[59],p054:window.__D[60],p055:window.__D[61],p056:window.__D[62],p057:window.__D[63],p058:window.__D[64],p059:window.__D[65],p060:window.__D[66],p061:window.__D[67],p062:window.__D[68],p063:window.__D[69],p064:window.__D[70],p065:window.__D[71],p066:window.__D[72],p067:window.__D[73],p068:window.__D[74],p069:window.__D[75],p070:window.__D[76],p071:window.__D[77],p072:window.__D[78],p073:window.__D[79],p074:window.__D[80],p075:window.__D[81],p076:window.__D[82],p077:window.__D[83],p078:window.__D[84],p079:window.__D[85],p080:window.__D[86],p081:window.__D[87],p082:window.__D[88],p083:window.__D[89],p084:window.__D[90],p085:window.__D[91],p086:window.__D[92],p087:window.__D[93],p088:window.__D[94],p089:window.__D[95],p090:window.__D[96],p091:window.__D[97],p092:window.__D[98],p093:window.__D[99],p094:window.__D[100],p095:window.__D[101],p096:window.__D[102],p097:window.__D[103],p098:window.__D[104],p099:window.__D[105],p100:window.__D[106],p101:window.__D[107],p102:window.__D[108],p103:window.__D[109],p104:window.__D[110],p105:window.__D[111],p106:window.__D[112],p107:window.__D[113],p108:window.__D[114],p109:window.__D[115],p110:window.__D[116],p111:window.__D[117],p112:window.__D[118],p113:window.__D[119],p114:window.__D[120],p115:window.__D[121],p116:window.__D[122],p117:window.__D[123],p118:window.__D[124],p119:window.__D[125],p120:window.__D[126],p121:window.__D[127],p122:window.__D[128],p123:window.__D[129],p124:window.__D[130],p125:window.__D[131],p126:window.__D[132],p127:window.__D[133],p128:window.__D[134],p129:window.__D[135],p130:window.__D[136],p131:window.__D[137],p132:window.__D[138],p133:window.__D[139],p134:window.__D[140],p135:window.__D[141],p136:window.__D[142],p137:window.__D[143],p138:window.__D[144],p139:window.__D[145],p140:window.__D[146],p141:window.__D[147],p142:window.__D[148],p143:window.__D[149],p144:window.__D[150],p145:window.__D[151],p146:window.__D[152],p147:window.__D[153],p148:window.__D[154],p149:window.__D[155],p150:window.__D[156],p151:window.__D[157],p152:window.__D[158],p153:window.__D[159],p154:window.__D[160],p155:window.__D[161],p156:window.__D[162],p157:window.__D[163],p158:window.__D[164],p159:window.__D[165],p160:window.__D[166],p161:window.__D[167],p162:window.__D[168],p163:window.__D[169],p164:window.__D[170],p165:window.__D[171]};
+var IMG={p001:"window.__D[7],p002:"window.__D[8],p003:"window.__D[9],p004:"window.__D[10],p005:"window.__D[11],p006:"window.__D[12],p007:"window.__D[13],p008:"window.__D[14],p009:"window.__D[15],p010:"window.__D[16],p011:"window.__D[17],p012:"window.__D[18],p013:"window.__D[19],p014:"window.__D[20],p015:"window.__D[21],p016:"window.__D[22],p017:"window.__D[23],p018:"window.__D[24],p019:"window.__D[25],p020:"window.__D[26],p021:"window.__D[27],p022:"window.__D[28],p023:"window.__D[29],p024:"window.__D[30],p025:"window.__D[31],p026:"window.__D[32],p027:"window.__D[33],p028:"window.__D[34],p029:"window.__D[35],p030:"window.__D[36],p031:"window.__D[37],p032:"window.__D[38],p033:"window.__D[39],p034:"window.__D[40],p035:"window.__D[41],p036:"window.__D[42],p037:"window.__D[43],p038:"window.__D[44],p039:"window.__D[45],p040:"window.__D[46],p041:"window.__D[47],p042:"window.__D[48],p043:"window.__D[49],p044:"window.__D[50],p045:"window.__D[51],p046:"window.__D[52],p047:"window.__D[53],p048:"window.__D[54],p049:"window.__D[55],p050:"window.__D[56],p051:"window.__D[57],p052:"window.__D[58],p053:"window.__D[59],p054:"window.__D[60],p055:"window.__D[61],p056:"window.__D[62],p057:"window.__D[63],p058:"window.__D[64],p059:"window.__D[65],p060:"window.__D[66],p061:"window.__D[67],p062:"window.__D[68],p063:"window.__D[69],p064:"window.__D[70],p065:"window.__D[71],p066:"window.__D[72],p067:"window.__D[73],p068:"window.__D[74],p069:"window.__D[75],p070:"window.__D[76],p071:"window.__D[77],p072:"window.__D[78],p073:"window.__D[79],p074:"window.__D[80],p075:"window.__D[81],p076:"window.__D[82],p077:"window.__D[83],p078:"window.__D[84],p079:"window.__D[85],p080:"window.__D[86],p081:"window.__D[87],p082:"window.__D[88],p083:"window.__D[89],p084:"window.__D[90],p085:"window.__D[91],p086:"window.__D[92],p087:"window.__D[93],p088:"window.__D[94],p089:"window.__D[95],p090:"window.__D[96],p091:"window.__D[97],p092:"window.__D[98],p093:"window.__D[99],p094:"window.__D[100],p095:"window.__D[101],p096:"window.__D[102],p097:"window.__D[103],p098:"window.__D[104],p099:"window.__D[105],p100:"window.__D[106],p101:"window.__D[107],p102:"window.__D[108],p103:"window.__D[109],p104:"window.__D[110],p105:"window.__D[111],p106:"window.__D[112],p107:"window.__D[113],p108:"window.__D[114],p109:"window.__D[115],p110:"window.__D[116],p111:"window.__D[117],p112:"window.__D[118],p113:"window.__D[119],p114:"window.__D[120],p115:"window.__D[121],p116:"window.__D[122],p117:"window.__D[123],p118:"window.__D[124],p119:"window.__D[125],p120:"window.__D[126],p121:"window.__D[127],p122:"window.__D[128],p123:"window.__D[129],p124:"window.__D[130],p125:"window.__D[131],p126:"window.__D[132],p127:"window.__D[133],p128:"window.__D[134],p129:"window.__D[135],p130:"window.__D[136],p131:"window.__D[137],p132:"window.__D[138],p133:"window.__D[139],p134:"window.__D[140],p135:"window.__D[141],p136:"window.__D[142],p137:"window.__D[143],p138:"window.__D[144],p139:"window.__D[145],p140:"window.__D[146],p141:"window.__D[147],p142:"window.__D[148],p143:"window.__D[149],p144:"window.__D[150],p145:"window.__D[151],p146:"window.__D[152],p147:"window.__D[153],p148:"window.__D[154],p149:"window.__D[155],p150:"window.__D[156],p151:"window.__D[157],p152:"window.__D[158],p153:"window.__D[159],p154:"window.__D[160],p155:"window.__D[161],p156:"window.__D[162],p157:"window.__D[163],p158:"window.__D[164],p159:"window.__D[165],p160:"window.__D[166],p161:"window.__D[167],p162:"window.__D[168],p163:"window.__D[169],p164:"window.__D[170],p165:"window.__D[171]};
 var CATS=[
 {name:"Kaju Dryfruit Sweet",items:[
 ["Kaju Katli",1000,"p001"],["Kesar Kaju Katli",1050,"p002"],["Badaam Katli",1100,"p003"],
@@ -945,6 +1071,21 @@ var listing=document.getElementById("listing"),empty=document.getElementById("em
 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function priceText(it){return it[1]===null?"Seasonal Rate":(it[3]||("₹"+it[1]+"/-"));}
+/* rate unit per menu logic — popup detail + WhatsApp message only,
+   listing cards stay exactly as approved */
+function rateUnit(cat,it){
+  if(it[1]===null)return "";
+  if(cat==="Bangali Sweets"||cat==="Mitti Ki Kulhad")return "per piece";
+  if(cat==="Rasgulla"||cat==="Gulab Jamun")
+    return it[0].indexOf("Angoori")===0?"per kg":"per piece";
+  if(cat==="Indian Special Sweet")
+    return (it[0]==="Petha Paan"||it[0]==="Small Ghevar / Keshar")?"per piece":"per kg";
+  return "per kg";
+}
+function priceWithUnit(cat,it){
+  var u=rateUnit(cat,it);
+  return priceText(it)+(u?" "+u:"");
+}
 
 var visibleItems=[];
 function render(){
@@ -1140,16 +1281,18 @@ function fillPop(){
   document.getElementById("popCat").textContent=v.cat;
   document.getElementById("popName").textContent=it[0];
   var price=document.getElementById("popPrice");
-  price.textContent=priceText(it);
+  var unit=rateUnit(v.cat,it);
+  price.innerHTML=esc(priceText(it))
+    +(unit?'<span class="pop-unit">'+unit+'</span>':"");
   price.classList.toggle("seasonal",it[1]===null);
   document.getElementById("popRateNote").textContent=it[1]===null
     ?"Seasonal rate hai — current rate ke liye call karein."
-    :"Jan 2027 menu rate. Quantity / unit order se pehle call par confirm karein.";
+    :"Jan 2027 menu rate \u00b7 "+unit+". Vendor order ke liye call karein.";
   document.getElementById("popDesc").textContent=describe(v.cat,it[0]);
   document.getElementById("popMetaCat").textContent=v.cat;
   document.getElementById("popWa").href="https://wa.me/917039469034?text="+encodeURIComponent(
-    "Namaste, mujhe "+it[0]+" ("+priceText(it)+") ke baare mein jaankari chahiye.");
-  document.getElementById("popMetaRate").textContent=it[1]===null?"Seasonal Rate":priceText(it)+" (Jan 2027 menu)";
+    "Namaste, mujhe "+it[0]+" ("+priceWithUnit(v.cat,it)+") ke baare mein jaankari chahiye.");
+  document.getElementById("popMetaRate").textContent=it[1]===null?"Seasonal Rate":priceWithUnit(v.cat,it)+" (Jan 2027 menu)";
   popIn.classList.remove("pop-swap");void popIn.offsetWidth;popIn.classList.add("pop-swap");
   pop.scrollTop=0;
 }
