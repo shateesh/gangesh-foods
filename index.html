@@ -626,11 +626,14 @@ body.modal-open{overflow:hidden}
     filter:blur(5px);transform:translateX(-50%);
     animation:groundPulse 5.2s ease-in-out infinite alternate}
   .hero-badge{right:-30px;bottom:42px;z-index:3;padding:10px 20px;font-size:.88rem}
-  /* toolbar: centred search, chips wrap in full — no cut-off scroll row */
-  .toolbar{margin-top:32px;padding:18px 0 4px}
-  .search{max-width:880px;margin-inline:auto;min-height:58px;border-radius:18px}
-  .chips{flex-wrap:wrap;justify-content:center;overflow:visible;margin:0;padding:16px 0 14px;
-    -webkit-mask-image:none;mask-image:none}
+  /* toolbar: original desktop layout — big full-width search bar,
+     category chips (All Sweets first) in a single row below it */
+  .toolbar{margin-top:30px;padding:16px 0 0}
+  .search{max-width:none;margin-inline:0;min-height:58px;border-radius:18px}
+  .chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;
+    margin:0 -10px;padding:13px 10px 14px;
+    -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 92%,transparent 100%)}
   .chip{padding:11px 20px;font-size:.9rem}
   /* listing rhythm + type */
   .list-head{padding:64px 0 10px}
